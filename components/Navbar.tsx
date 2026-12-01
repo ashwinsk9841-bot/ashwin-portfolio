@@ -124,7 +124,7 @@ export default function Navbar() {
       <div
         id="mobile-navigation"
         aria-hidden={!mobileOpen}
-        className={`fixed inset-0 z-40 bg-canvas/95 backdrop-blur-xl transition-all duration-400 lg:hidden ${
+        className={`fixed inset-0 z-40 bg-canvas/95 backdrop-blur-xl transition-all duration-300 lg:hidden ${
           mobileOpen ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"
         }`}
       >

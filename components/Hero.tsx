@@ -40,7 +40,11 @@ export default function Hero() {
       return;
     }
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const canParallax = window.matchMedia(
+      "(hover: hover) and (pointer: fine) and (min-width: 768px) and (prefers-reduced-motion: no-preference)"
+    ).matches;
+
+    if (!canParallax) {
       return;
     }
 
@@ -77,8 +81,8 @@ export default function Hero() {
         className="pointer-events-none absolute right-[-10%] top-24 h-[34rem] w-[34rem] rounded-full bg-accent/[0.09] blur-[150px]"
       />
 
-      <div className="section-shell relative grid items-center gap-16 lg:grid-cols-[1.08fr_0.92fr] lg:gap-10">
-        <div className="relative z-10">
+      <div className="section-shell relative grid grid-cols-1 items-center gap-16 lg:grid-cols-[1.08fr_0.92fr] lg:gap-10">
+        <div className="relative z-10 w-full min-w-0">
           <div
             className="inline-flex animate-fade-up items-center gap-2.5 rounded-full border border-accent/25 bg-accent/[0.07] px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.24em] text-accent-soft"
             style={{ animationDelay: "60ms" }}
@@ -172,7 +176,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <div ref={stageRef} className="relative mx-auto w-full max-w-[26rem] transition-transform duration-300 ease-out">
+        <div ref={stageRef} className="relative mx-auto w-full min-w-0 max-w-[26rem] transition-transform duration-300 ease-out">
           <div
             aria-hidden="true"
             className="absolute inset-x-4 -top-4 bottom-6 rounded-[3rem] border border-accent/20"
@@ -209,7 +213,7 @@ export default function Hero() {
               </div>
             </div>
 
-            <div className="absolute -left-4 top-8 flex items-center gap-2 rounded-full border border-accent/30 bg-canvas/80 px-3.5 py-2 text-[9px] font-semibold uppercase tracking-[0.18em] text-accent-soft shadow-lift backdrop-blur sm:-left-8">
+            <div className="absolute left-0 top-8 flex items-center gap-2 rounded-full border border-accent/30 bg-canvas/80 px-3.5 py-2 text-[9px] font-semibold uppercase tracking-[0.18em] text-accent-soft shadow-lift backdrop-blur sm:-left-8">
               <Sparkles className="h-3 w-3" />
               {heroContent.floatingLabel}
             </div>
@@ -222,7 +226,7 @@ export default function Hero() {
 
           <div
             aria-hidden="true"
-            className="orbit-ring pointer-events-none absolute -inset-6 rounded-[3.4rem] border border-dashed border-white/[0.09]"
+            className="orbit-ring pointer-events-none absolute -inset-4 rounded-[3.4rem] border border-dashed border-white/[0.09] sm:-inset-6"
           >
             <span className="absolute left-1/2 top-0 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent shadow-[0_0_16px_rgba(255,117,72,0.9)]" />
           </div>

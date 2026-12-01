@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 
 type TiltCardProps = {
   children: ReactNode;
@@ -12,6 +12,14 @@ export default function TiltCard({ children, className = "", intensity = 7 }: Ti
   const ref = useRef<HTMLDivElement>(null);
   const frame = useRef(0);
 
+  useEffect(() => {
+    return () => {
+      if (frame.current) {
+        window.cancelAnimationFrame(frame.current);
+      }
+    };
+  }, []);
+
   const handleMove = (event: React.PointerEvent<HTMLDivElement>) => {
     if (event.pointerType !== "mouse") {
       return;
@@ -22,7 +30,11 @@ export default function TiltCard({ children, className = "", intensity = 7 }: Ti
       return;
     }
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const canTilt = window.matchMedia(
+      "(hover: hover) and (pointer: fine) and (min-width: 768px) and (prefers-reduced-motion: no-preference)"
+    ).matches;
+
+    if (!canTilt) {
       return;
     }
 

@@ -22,6 +22,7 @@ export default function AmbientScene() {
     }
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     const ctx = canvas.getContext("2d");
     if (!ctx) {
       return;
@@ -34,6 +35,7 @@ export default function AmbientScene() {
     let width = 0;
     let height = 0;
     let raf = 0;
+    let resizeFrame = 0;
     let running = true;
 
     const resize = () => {
@@ -42,8 +44,6 @@ export default function AmbientScene() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = width * dpr;
       canvas.height = height * dpr;
-      canvas.style.width = `${width}px`;
-      canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
 
@@ -115,6 +115,9 @@ export default function AmbientScene() {
     };
 
     const onMouse = (event: MouseEvent) => {
+      if (!finePointer) {
+        return;
+      }
       mouse.tx = event.clientX / window.innerWidth;
       mouse.ty = event.clientY / window.innerHeight;
     };
@@ -132,8 +135,24 @@ export default function AmbientScene() {
     };
 
     const onResize = () => {
-      resize();
-      seed();
+      if (resizeFrame) {
+        window.cancelAnimationFrame(resizeFrame);
+      }
+
+      resizeFrame = window.requestAnimationFrame(() => {
+        resizeFrame = 0;
+        const widthChanged = width !== window.innerWidth;
+        resize();
+
+        if (widthChanged) {
+          seed();
+        }
+
+        if (reduceMotion) {
+          draw();
+          window.cancelAnimationFrame(raf);
+        }
+      });
     };
 
     resize();
@@ -153,6 +172,7 @@ export default function AmbientScene() {
     return () => {
       running = false;
       window.cancelAnimationFrame(raf);
+      window.cancelAnimationFrame(resizeFrame);
       window.removeEventListener("resize", onResize);
       window.removeEventListener("mousemove", onMouse);
       document.removeEventListener("visibilitychange", onVisibility);
