@@ -1,45 +1,58 @@
-import { Building2, CalendarDays, GraduationCap, MapPin } from "lucide-react";
+import { GraduationCap, MapPin } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
 import { education } from "@/lib/data";
 
 export default function Education() {
   return (
-    <section id="education" className="relative py-24 sm:py-28">
+    <section id="education" className="relative py-24 sm:py-32">
       <div className="section-shell">
-        <SectionHeading
-          eyebrow="Education"
-          title="Academic foundation."
-          description="Pursuing Computer Science and Engineering with a focus on AI, machine learning and modern web technologies."
-          align="center"
-        />
+        <Reveal>
+          <SectionHeading
+            eyebrow="Education"
+            index="05"
+            title={
+              <>
+                An academic foundation
+                <br />
+                <span className="text-serif-italic">for intelligent systems.</span>
+              </>
+            }
+            align="center"
+            description="Pursuing Computer Science and Engineering with a focus on AI, machine learning and modern web technologies."
+          />
+        </Reveal>
 
-        <Reveal className="mx-auto mt-14 max-w-3xl" delay={80}>
-          <article className="glass relative overflow-hidden rounded-[2rem] p-7 sm:p-10">
-            <div aria-hidden="true" className="absolute -right-16 -top-16 h-52 w-52 rounded-full bg-accent-cyan/15 blur-3xl" />
-            <div className="relative flex flex-col gap-7 sm:flex-row sm:items-start">
-              <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-3xl bg-gradient-to-br from-accent-violet to-accent-cyan text-white shadow-glow">
-                <GraduationCap className="h-7 w-7" />
-              </span>
+        <Reveal className="mx-auto mt-14 max-w-4xl" delay={100}>
+          <article className="surface relative overflow-hidden rounded-[1.75rem]">
+            <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent/60 to-transparent" />
+            <div aria-hidden="true" className="absolute -right-20 -top-20 h-56 w-56 rounded-full bg-accent/[0.08] blur-3xl" />
+
+            <div className="relative grid gap-8 p-7 sm:p-10 md:grid-cols-[0.62fr_1fr] md:items-center">
+              <div className="md:border-r md:border-white/[0.07] md:pr-10">
+                <p className="text-[10px] uppercase tracking-[0.26em] text-white/40">Batch</p>
+                <p className="mt-3 font-display text-[3.2rem] leading-none text-cream sm:text-[4rem]">2025–29</p>
+                <div className="mt-4 flex items-center gap-2 text-[11px] uppercase tracking-[0.14em] text-accent">
+                  <GraduationCap className="h-4 w-4" />
+                  B.E. CSE
+                </div>
+              </div>
+
               <div>
-                <p className="eyebrow">{education.duration}</p>
-                <h3 className="mt-3 font-display text-3xl text-white sm:text-4xl">{education.degree}</h3>
-                <p className="mt-2 text-lg font-semibold text-slate-200">{education.field}</p>
-                <p className="mt-2 text-base text-slate-300">{education.college}</p>
+                <h3 className="font-display text-[1.9rem] leading-tight text-cream sm:text-[2.3rem]">
+                  {education.degree}
+                </h3>
+                <p className="mt-2 text-[15px] font-medium text-accent-soft">{education.field}</p>
+                <p className="mt-3 text-[14px] leading-6 text-[#b0aca5]">{education.college}</p>
+                <p className="mt-3 inline-flex items-center gap-2 text-[11.5px] uppercase tracking-[0.14em] text-white/40">
+                  <MapPin className="h-3.5 w-3.5 text-accent" />
+                  {education.location}
+                </p>
 
-                <div className="mt-7 flex flex-wrap gap-3 text-sm text-slate-300">
-                  <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2">
-                    <CalendarDays className="h-4 w-4 text-accent-cyan" />
-                    {education.duration}
-                  </span>
-                  <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2">
-                    <MapPin className="h-4 w-4 text-accent-violet" />
-                    {education.location}
-                  </span>
-                  <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2">
-                    <Building2 className="h-4 w-4 text-accent-pink" />
-                    Sathyabama Institute of Science and Technology
-                  </span>
+                <div className="mt-6 flex flex-wrap gap-2">
+                  {["Artificial Intelligence", "Machine Learning", "Generative AI", "Frontend"].map((tag) => (
+                    <span key={tag} className="chip">{tag}</span>
+                  ))}
                 </div>
               </div>
             </div>

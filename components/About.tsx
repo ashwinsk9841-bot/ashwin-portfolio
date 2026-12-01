@@ -1,77 +1,108 @@
-import { ArrowUpRight, Building2, CalendarDays, Download, GraduationCap, MapPin, Sparkles } from "lucide-react";
+import { ArrowUpRight, Download, GraduationCap, MapPin, Sparkles } from "lucide-react";
 import Reveal from "@/components/Reveal";
-import SectionHeading from "@/components/SectionHeading";
 import { aboutText, personalInfo, resume } from "@/lib/data";
 
 export default function About() {
   return (
-    <section id="about" className="relative py-24 sm:py-28">
-      <div className="section-shell grid items-center gap-12 lg:grid-cols-[1.08fr_0.92fr]">
-        <Reveal>
-          <SectionHeading
-            eyebrow="About"
-            title="Curious mind, practical builder."
-            description="A student-focused profile built around learning, experimenting and creating useful AI-powered experiences."
-          />
-          <p className="mt-8 text-base leading-8 text-slate-300 sm:text-lg">{aboutText}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <a
-              href="#projects"
-              className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-bold text-ink transition duration-300 hover:-translate-y-0.5"
-            >
-              View Projects
-              <ArrowUpRight className="h-4 w-4" />
-            </a>
-            <a
-              href={resume.href}
-              download={resume.download}
-              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-3 text-sm font-bold text-white transition duration-300 hover:border-accent-cyan/50 hover:bg-white/10"
-            >
-              <Download className="h-4 w-4" />
-              Download Resume
-            </a>
-          </div>
-        </Reveal>
+    <section id="about" className="relative py-24 sm:py-32">
+      <div className="section-shell">
+        <div className="grid gap-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20">
+          <div>
+            <Reveal>
+              <div className="flex items-center gap-4">
+                <p className="eyebrow">About Me</p>
+                <span className="text-[11px] font-medium tracking-[0.24em] text-white/25">01</span>
+              </div>
+              <h2 className="balance mt-6 font-display text-[2.7rem] leading-[1.02] text-cream sm:text-6xl lg:text-[4rem]">
+                Curious Mind.
+                <br />
+                <span className="text-serif-italic">Continuous Builder.</span>
+              </h2>
+            </Reveal>
 
-        <Reveal delay={120}>
-          <div className="glass relative rounded-[2rem] p-6 sm:p-8">
-            <div className="absolute -right-10 -top-10 h-36 w-36 rounded-full bg-accent-violet/20 blur-3xl" />
-            <div className="relative">
-              <div className="flex items-center gap-3">
-                <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-accent-violet to-accent-cyan text-white">
-                  <Sparkles className="h-5 w-5" />
-                </span>
-                <div>
-                  <p className="eyebrow">Profile</p>
-                  <p className="mt-1 font-display text-3xl text-white">{personalInfo.name}</p>
+            <Reveal delay={100}>
+              <p className="mt-8 max-w-2xl text-[15.5px] leading-[1.9] text-[#c9c5be] sm:text-[16.5px]">
+                {aboutText}
+              </p>
+            </Reveal>
+
+            <Reveal delay={160}>
+              <div className="mt-9 flex flex-wrap items-center gap-3">
+                <a href="#projects" className="btn-accent group">
+                  View Projects
+                  <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </a>
+                <a href={resume.href} download={resume.download} className="btn-ghost">
+                  <Download className="h-4 w-4" />
+                  Download Resume
+                </a>
+              </div>
+            </Reveal>
+
+            <Reveal delay={220}>
+              <div className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.06] sm:grid-cols-3">
+                {[
+                  { value: "05", label: "AI Projects" },
+                  { value: "03", label: "Experiences" },
+                  { value: "2029", label: "Graduating" }
+                ].map((stat) => (
+                  <div key={stat.label} className="bg-canvas/80 px-6 py-5">
+                    <p className="font-display text-3xl leading-none text-cream">{stat.value}</p>
+                    <p className="mt-2 text-[10px] uppercase tracking-[0.22em] text-white/40">{stat.label}</p>
+                  </div>
+                ))}
+              </div>
+            </Reveal>
+          </div>
+
+          <Reveal delay={140} className="lg:pt-6">
+            <div className="surface relative overflow-hidden rounded-[1.75rem]">
+              <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent/70 to-transparent" />
+              <div aria-hidden="true" className="absolute -right-16 -top-16 h-44 w-44 rounded-full bg-accent/10 blur-3xl" />
+
+              <div className="relative p-7 sm:p-8">
+                <div className="flex items-center justify-between">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-accent/25 bg-accent/10 text-accent">
+                    <Sparkles className="h-5 w-5" />
+                  </span>
+                  <span className="text-[10px] uppercase tracking-[0.24em] text-white/30">Profile</span>
+                </div>
+
+                <p className="mt-8 font-display text-3xl text-cream">{personalInfo.name}</p>
+                <p className="mt-1 text-[12px] uppercase tracking-[0.18em] text-accent-soft">{personalInfo.degree}</p>
+
+                <div className="mt-7 space-y-4 border-t border-white/[0.07] pt-6">
+                  <div className="flex items-start gap-3">
+                    <GraduationCap className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+                    <div>
+                      <p className="text-[9px] uppercase tracking-[0.22em] text-white/40">Institution</p>
+                      <p className="mt-1 text-[13px] leading-5 text-cream">{personalInfo.college}</p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+                    <div>
+                      <p className="text-[9px] uppercase tracking-[0.22em] text-white/40">Location</p>
+                      <p className="mt-1 text-[13px] leading-5 text-cream">{personalInfo.location}</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="mt-7 flex flex-wrap gap-2">
+                  {["AI", "Machine Learning", "Generative AI", "Frontend"].map((tag) => (
+                    <span key={tag} className="chip">{tag}</span>
+                  ))}
                 </div>
               </div>
 
-              <div className="mt-8 grid gap-3 sm:grid-cols-2">
-                <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
-                  <GraduationCap className="h-5 w-5 text-accent-violet" />
-                  <p className="mt-4 text-xs uppercase tracking-[0.2em] text-slate-500">Degree</p>
-                  <p className="mt-1 text-sm font-semibold text-white">{personalInfo.degree}</p>
-                </div>
-                <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
-                  <Building2 className="h-5 w-5 text-accent-cyan" />
-                  <p className="mt-4 text-xs uppercase tracking-[0.2em] text-slate-500">College</p>
-                  <p className="mt-1 text-sm font-semibold text-white">{personalInfo.college}</p>
-                </div>
-                <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
-                  <CalendarDays className="h-5 w-5 text-accent-pink" />
-                  <p className="mt-4 text-xs uppercase tracking-[0.2em] text-slate-500">Batch</p>
-                  <p className="mt-1 text-sm font-semibold text-white">{personalInfo.batch}</p>
-                </div>
-                <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
-                  <MapPin className="h-5 w-5 text-accent-violet" />
-                  <p className="mt-4 text-xs uppercase tracking-[0.2em] text-slate-500">Location</p>
-                  <p className="mt-1 text-sm font-semibold text-white">{personalInfo.location}</p>
-                </div>
+              <div className="relative border-t border-white/[0.07] bg-white/[0.015] px-7 py-5 sm:px-8">
+                <p className="font-display text-lg italic leading-snug text-white/60">
+                  &ldquo;Learning in public, building with intent.&rdquo;
+                </p>
               </div>
             </div>
-          </div>
-        </Reveal>
+          </Reveal>
+        </div>
       </div>
     </section>
   );

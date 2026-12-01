@@ -1,6 +1,7 @@
 import { BrainCircuit, Code2, Database, LayoutTemplate, Server, type LucideIcon } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
+import TiltCard from "@/components/TiltCard";
 import { skillGroups, type SkillGroup } from "@/lib/data";
 
 const iconMap: Record<SkillGroup["icon"], LucideIcon> = {
@@ -13,46 +14,74 @@ const iconMap: Record<SkillGroup["icon"], LucideIcon> = {
 
 export default function Skills() {
   return (
-    <section id="skills" className="relative py-24 sm:py-28">
+    <section id="skills" className="relative py-24 sm:py-32">
+      <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-0 h-px w-2/3 -translate-x-1/2 bg-gradient-to-r from-transparent via-white/10 to-transparent" />
       <div className="section-shell">
-        <SectionHeading
-          eyebrow="Skills"
-          title="Tools I use to explore and build."
-          description="A practical toolkit spanning programming, frontend development, backend APIs, AI workflows and deployment."
-          align="center"
-        />
+        <Reveal>
+          <SectionHeading
+            eyebrow="What I Explore"
+            index="02"
+            title={
+              <>
+                A toolkit for building
+                <br />
+                <span className="text-serif-italic">intelligent products.</span>
+              </>
+            }
+            description="Programming, frontend craft, backend APIs, AI workflows and the tools that bring ideas into production."
+          />
+        </Reveal>
 
-        <div className="mt-14 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+        <div className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {skillGroups.map((group, index) => {
             const Icon = iconMap[group.icon];
+            const featured = group.icon === "brain";
 
             return (
-              <Reveal key={group.title} delay={index * 80}>
-                <article className="glass group relative h-full overflow-hidden rounded-3xl p-6 transition duration-300 hover:-translate-y-2 hover:border-white/20">
-                  <div
-                    aria-hidden="true"
-                    className={`absolute inset-x-0 top-0 h-24 bg-gradient-to-b ${group.gradient}`}
-                  />
-                  <div className="relative">
-                    <div className="flex items-start justify-between">
-                      <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10 bg-white/10 text-white">
+              <Reveal
+                key={group.title}
+                delay={index * 80}
+                className={featured ? "md:col-span-2" : ""}
+              >
+                <TiltCard intensity={5} className="h-full">
+                  <article className="surface surface-hover group relative h-full overflow-hidden rounded-2xl p-6 sm:p-7">
+                    <div
+                      aria-hidden="true"
+                      className="absolute left-0 top-0 h-px w-0 bg-gradient-to-r from-accent to-transparent transition-all duration-500 group-hover:w-full"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="absolute -right-12 -top-12 h-32 w-32 rounded-full bg-accent/[0.07] opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100"
+                    />
+
+                    <div className="relative flex items-start justify-between">
+                      <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-accent transition duration-500 group-hover:border-accent/40 group-hover:bg-accent/10">
                         <Icon className="h-5 w-5" />
                       </span>
-                      <span className="font-display text-4xl text-white/10">0{index + 1}</span>
+                      <div className="text-right">
+                        <span className="font-display text-2xl leading-none text-white/20 transition group-hover:text-accent/40">
+                          0{index + 1}
+                        </span>
+                        <p className="mt-1 text-[9px] uppercase tracking-[0.2em] text-white/25">{group.items.length} skills</p>
+                      </div>
                     </div>
-                    <h3 className="mt-7 font-serif text-xl font-semibold text-white">{group.title}</h3>
-                    <div className="mt-5 flex flex-wrap gap-2">
+
+                    <h3 className="relative mt-6 text-[15px] font-semibold uppercase tracking-[0.14em] text-cream">
+                      {group.title}
+                    </h3>
+
+                    <div className="relative mt-5 flex flex-wrap gap-2">
                       {group.items.map((item) => (
                         <span
                           key={item}
-                          className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-slate-300 transition duration-300 group-hover:border-white/20 group-hover:text-white"
+                          className="rounded-full border border-white/[0.08] bg-white/[0.025] px-3 py-1.5 text-[11.5px] text-[#b9b5ae] transition duration-300 group-hover:border-white/[0.14] group-hover:text-cream"
                         >
                           {item}
                         </span>
                       ))}
                     </div>
-                  </div>
-                </article>
+                  </article>
+                </TiltCard>
               </Reveal>
             );
           })}

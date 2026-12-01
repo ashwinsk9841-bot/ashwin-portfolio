@@ -77,10 +77,11 @@ export const heroRoles = [
 ];
 
 export const heroContent = {
-  kicker: "Computer Science and Engineering Student",
-  headline: "Exploring AI, Machine Learning & Generative AI",
+  kicker: "Available for opportunities",
+  headline: "Exploring Artificial Intelligence, Machine Learning & Generative AI.",
   subtitle:
-    "Passionate about exploring Artificial Intelligence, Machine Learning, Generative AI and Frontend Development while building AI-powered applications and intelligent tools."
+    "I'm a Computer Science and Engineering student passionate about exploring AI, Machine Learning, Generative AI and Frontend Development while building intelligent tools and AI-powered applications.",
+  floatingLabel: "Building AI-powered experiences"
 };
 
 export const aboutText =
