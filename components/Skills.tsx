@@ -66,7 +66,7 @@ export default function Skills() {
                       </div>
                     </div>
 
-                    <h3 className="relative mt-6 text-[15px] font-semibold uppercase tracking-[0.14em] text-cream">
+                    <h3 className="relative mt-6 min-h-[3.1rem] text-[19px] font-bold uppercase leading-[1.15] tracking-[0.075em] text-accent-soft transition duration-300 group-hover:text-accent group-hover:drop-shadow-[0_0_10px_rgba(255,117,72,0.28)] sm:min-h-0 sm:text-[24px] sm:font-extrabold sm:tracking-[0.08em]">
                       {group.title}
                     </h3>
 
